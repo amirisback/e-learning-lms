@@ -1,0 +1,26 @@
+[
+  {
+    "id": "testi-1",
+    "name": "Budi Santoso",
+    "role": "Junior Frontend Developer",
+    "courseTitle": "Fundamental React & Next.js Modern",
+    "quote": "Alur ruang belajarnya sangat bersih dan fokus. Setelah menyelesaikan seluruh bab dan lulus kuis 90%, sertifikat langsung bisa saya cetak untuk portofolio lamaran kerja.",
+    "rating": 5
+  },
+  {
+    "id": "testi-2",
+    "name": "Intan Permata",
+    "role": "Business Operations Analyst",
+    "courseTitle": "Excel & Otomatisasi Laporan Kerja",
+    "quote": "Modul PDF per bab sangat membantu untuk dibaca ulang di kantor. Rumus lookup dan pivot dashboard langsung terpakai untuk laporan bulanan tim saya.",
+    "rating": 5
+  },
+  {
+    "id": "testi-3",
+    "name": "Fajar Nugroho",
+    "role": "Product Associate",
+    "courseTitle": "Manajemen Produk Digital Praktis",
+    "quote": "Kuis evaluasi dengan pembahasan jelas membuat saya paham kesalahan konsep langsung di tempat. Sangat praktis untuk belajar di sela jam kerja.",
+    "rating": 5
+  }
+]

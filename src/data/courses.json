@@ -1,0 +1,1222 @@
+[
+  {
+    "id": "crs-react-nextjs",
+    "slug": "fundamental-react-nextjs",
+    "code": "RNX",
+    "title": "Fundamental React & Next.js Modern",
+    "subtitle": "Bangun aplikasi web cepat dengan App Router, Server Components, dan TypeScript strict.",
+    "description": "Kelas terstruktur untuk menguasai arsitektur React 19 dan Next.js App Router dari fondasi hingga siap produksi. Kamu akan mempraktikkan komposisi komponen, pengelolaan state, pengambilan data server, serta optimasi performa web.",
+    "category": "pemrograman-web",
+    "categoryLabel": "Pemrograman Web",
+    "level": "Menengah",
+    "price": 199000,
+    "originalPrice": 349000,
+    "coverImage": "/images/course-react-nextjs.svg",
+    "instructorId": "inst-dimas",
+    "rating": 4.9,
+    "reviewCount": 318,
+    "studentCount": 1840,
+    "totalMinutes": 195,
+    "updatedAt": "2026-10-12",
+    "isPopular": true,
+    "outcomes": [
+      "Memahami perbedaan Server Components dan Client Components secara praktis",
+      "Merancang struktur folder App Router yang rapi dan mudah dirawat",
+      "Menerapkan validasi TypeScript strict pada props dan state komponen",
+      "Mengoptimalkan gambar, font, dan metadata SEO di Next.js"
+    ],
+    "modules": [
+      {
+        "id": "mod-rnx-1",
+        "title": "Modul 1: Arsitektur Modern Next.js",
+        "description": "Mengenal cara kerja App Router, rendering server, dan komposisi halaman.",
+        "lessons": [
+          {
+            "id": "les-rnx-1",
+            "title": "Memahami Server vs Client Components",
+            "type": "video",
+            "durationMinutes": 35,
+            "isPreview": true,
+            "summary": "Pelajari kapan sebuah komponen harus berjalan di server dan kapan memerlukan direktif 'use client' agar bundle JavaScript tetap ringan.",
+            "keyPoints": [
+              "Default semua komponen di App Router adalah Server Components.",
+              "Gunakan Client Components hanya untuk state, event handler, atau API browser.",
+              "Kirim data dari Server Component ke Client Component melalui props serializable."
+            ],
+            "readingBody": [
+              "Pada arsitektur Next.js modern, pemisahan antara logika server dan interaktivitas browser adalah kunci performa tinggi. Server Components memungkinkan pengambilan data dan rendering HTML tanpa mengirim kode library berat ke perangkat pengguna.",
+              "Strategi terbaik adalah meletakkan halaman utama sebagai Server Component, lalu mengekstrak bagian interaktif kecil seperti tombol filter, form pencarian, atau pemutar video ke file Client Component terpisah."
+            ],
+            "codeSnippet": "export default async function CoursePage() {\n  const courses = await loadCourses();\n  return <CatalogClient initialCourses={courses} />;\n}",
+            "pdfTitle": "Handout: Peta Keputusan Server vs Client Component",
+            "pdfFilename": "modul-1-server-vs-client.pdf",
+            "videoChapters": [
+              {
+                "timestampSec": 0,
+                "label": "Konsep Dasar Rendering",
+                "highlight": "Perbandingan HTML server dan hidrasi browser"
+              },
+              {
+                "timestampSec": 120,
+                "label": "Kapan Pakai 'use client'",
+                "highlight": "Menjaga ukuran bundle JavaScript tetap minimal"
+              },
+              {
+                "timestampSec": 260,
+                "label": "Pola Komposisi Props",
+                "highlight": "Mengoper data aman dari server ke komponen interaktif"
+              }
+            ]
+          },
+          {
+            "id": "les-rnx-2",
+            "title": "Struktur Routing & Metadata SEO",
+            "type": "reading",
+            "durationMinutes": 40,
+            "summary": "Panduan menyusun route statis, dynamic slug, halaman error, serta generateMetadata untuk visibilitas mesin pencari.",
+            "keyPoints": [
+              "Gunakan folder bersih dan hindari nesting dynamic route berlebihan.",
+              "Setiap halaman publik wajib memiliki title dan description unik.",
+              "Siapkan file loading.tsx dan not-found.tsx di level route penting."
+            ],
+            "readingBody": [
+              "Struktur folder berbasis segmen di App Router memudahkan tim membaca arsitektur aplikasi secara sekilas. Gunakan konvensi file page.tsx untuk konten utama, loading.tsx untuk fallback streaming, dan error.tsx untuk boundary kesalahan.",
+              "Untuk halaman katalog atau detail kursus, gunakan fungsi generateMetadata agar judul tab browser, pratinjau Open Graph, dan canonical URL mengikuti konten masing-masing kursus secara dinamis."
+            ],
+            "codeSnippet": "export async function generateMetadata({ params }: Props) {\n  const { slug } = await params;\n  return { title: `Detail Kelas ${slug}` };\n}",
+            "pdfTitle": "Checklist Arsitektur Routing & SEO Next.js",
+            "pdfFilename": "modul-1-routing-seo.pdf"
+          }
+        ]
+      },
+      {
+        "id": "mod-rnx-2",
+        "title": "Modul 2: State, Performa & Kesiapan Produksi",
+        "description": "Menangani persistensi state klien, optimasi aset, dan kualitas kode.",
+        "lessons": [
+          {
+            "id": "les-rnx-3",
+            "title": "Persistensi Progres Aman di Browser",
+            "type": "video",
+            "durationMinutes": 55,
+            "summary": "Membangun penyimpanan progres di localStorage yang tahan hydration mismatch dan mendukung skema versi data.",
+            "keyPoints": [
+              "Selalu baca localStorage di dalam useEffect atau lazy client loader.",
+              "Sertakan field version agar migrasi struktur data aman di masa depan.",
+              "Tangani kegagalan JSON.parse atau mode privat browser dengan fallback bersih."
+            ],
+            "readingBody": [
+              "Aplikasi pembelajaran mandiri sering kali menyimpan progres lokal agar pengguna dapat langsung mencoba tanpa hambatan registrasi. Tantangan utamanya adalah menjaga konsistensi rendering antara SSR server dan state klien.",
+              "Gunakan state awal netral saat render server, lalu sinkronkan data dari localStorage setelah komponen selesai mount di browser. Dengan begitu tidak terjadi hydration warning di console."
+            ],
+            "codeSnippet": "const STORAGE_KEY = 'kelasmaju_lms_v1';\nif (typeof window === 'undefined') return defaultState;\nconst raw = window.localStorage.getItem(STORAGE_KEY);",
+            "pdfTitle": "Pola State Management & Persistensi Lokal",
+            "pdfFilename": "modul-2-persistensi-state.pdf",
+            "videoChapters": [
+              {
+                "timestampSec": 0,
+                "label": "Masalah Hydration Mismatch",
+                "highlight": "Mengapa localStorage tidak boleh dibaca saat SSR"
+              },
+              {
+                "timestampSec": 150,
+                "label": "Desain Skema Berversi",
+                "highlight": "Validasi struktur objek sebelum digunakan"
+              },
+              {
+                "timestampSec": 300,
+                "label": "Sinkronisasi Antar Komponen",
+                "highlight": "Memperbarui progres secara reaktif"
+              }
+            ]
+          },
+          {
+            "id": "les-rnx-4",
+            "title": "Optimasi Gambar, Aksesibilitas & Build",
+            "type": "video",
+            "durationMinutes": 65,
+            "summary": "Menjaga Core Web Vitals tetap hijau memakai next/image, HTML semantik, dan verifikasi build otomatis.",
+            "keyPoints": [
+              "Gunakan komponen next/image dengan rasio dan ukuran eksplisit untuk mencegah CLS.",
+              "Pastikan navigasi keyboard, kontras warna WCAG AA, dan label ARIA lengkap.",
+              "Selalu jalankan typecheck, lint, test, dan build sebelum rilis ke produksi."
+            ],
+            "readingBody": [
+              "Kualitas aplikasi produksi terlihat dari detail performa dan aksesibilitas. Dengan mendefinisikan aspect-ratio dan dimensi pada kontainer gambar, tata letak halaman tidak melompat ketika aset selesai dimuat.",
+              "Sebelum melakukan deployment, biasakan menjalankan rangkaian verifikasi otomatis: pemeriksaan tipe TypeScript, aturan ESLint, unit test logika domain, dan build produksi penuh."
+            ],
+            "pdfTitle": "Panduan Rilis Produksi & Core Web Vitals",
+            "pdfFilename": "modul-2-optimasi-rilis.pdf",
+            "videoChapters": [
+              {
+                "timestampSec": 0,
+                "label": "Optimasi Gambar & Font",
+                "highlight": "Menghindari CLS dan mempercepat LCP"
+              },
+              {
+                "timestampSec": 140,
+                "label": "Audit Aksesibilitas Dasar",
+                "highlight": "Fokus keyboard, aria-label, dan kontras warna"
+              },
+              {
+                "timestampSec": 280,
+                "label": "Checklist Sebelum Push",
+                "highlight": "typecheck, lint, test, dan production build"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q-rnx-1",
+        "question": "Di Next.js App Router, jenis komponen apa yang menjadi default saat tidak menulis direktif 'use client'?",
+        "options": [
+          "Client Component",
+          "Server Component",
+          "Static Worker Component",
+          "Legacy Class Component"
+        ],
+        "correctIndex": 1,
+        "explanation": "Secara default di App Router, semua file komponen adalah Server Component sehingga bundle JavaScript ke browser tetap ramping."
+      },
+      {
+        "id": "q-rnx-2",
+        "question": "Kapan kita perlu menambahkan direktif 'use client' pada sebuah file komponen?",
+        "options": [
+          "Saat ingin membaca database langsung",
+          "Saat memakai hook state seperti useState, useEffect, atau event handler browser",
+          "Setiap kali membuat file page.tsx",
+          "Saat mendefinisikan konstanta string"
+        ],
+        "correctIndex": 1,
+        "explanation": "Direktif 'use client' hanya dibutuhkan oleh komponen yang menggunakan interaktivitas browser, state, effect, atau API DOM."
+      },
+      {
+        "id": "q-rnx-3",
+        "question": "Mengapa pembacaan localStorage tidak boleh dilakukan langsung saat render awal SSR?",
+        "options": [
+          "Karena localStorage terlalu cepat",
+          "Karena object window tidak ada di server dan bisa memicu hydration mismatch",
+          "Karena TypeScript melarang string sebagai key",
+          "Karena CSS Tailwind akan rusak"
+        ],
+        "correctIndex": 1,
+        "explanation": "Lingkungan server tidak memiliki window.localStorage. Membaca state klien setelah mount mencegah error SSR dan ketidakcocokan HTML."
+      },
+      {
+        "id": "q-rnx-4",
+        "question": "Apa fungsi utama menetapkan dimensi/rasio eksplisit pada komponen next/image?",
+        "options": [
+          "Menghapus kebutuhan alt text",
+          "Mencegah pergeseran tata letak (Cumulative Layout Shift / CLS)",
+          "Menonaktifkan cache browser",
+          "Mengubah SVG menjadi video"
+        ],
+        "correctIndex": 1,
+        "explanation": "Dimensi eksplisit membantu browser mereservasi ruang gambar sejak awal sehingga halaman tidak melompat saat dimuat."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "rev-rnx-1",
+        "studentName": "Agus Pratama",
+        "role": "Web Developer",
+        "rating": 5,
+        "comment": "Penjelasan Server vs Client Component paling jernih yang pernah saya pelajari. Langsung saya terapkan di proyek kantor.",
+        "date": "2026-10-08"
+      },
+      {
+        "id": "rev-rnx-2",
+        "studentName": "Rina Oktaviani",
+        "role": "Fresh Graduate Informatika",
+        "rating": 5,
+        "comment": "Sangat cocok untuk belajar mandiri. Ringkasan PDF dan kuis akhirnya menguji pemahaman konsep dengan tepat.",
+        "date": "2026-09-29"
+      }
+    ]
+  },
+  {
+    "id": "crs-data-analytics",
+    "slug": "dasar-sql-analisis-data",
+    "code": "SQL",
+    "title": "Dasar SQL & Analisis Data Bisnis",
+    "subtitle": "Pelajari query SQL, agregasi, join tabel, hingga penyusunan insight yang mudah dipahami manajemen.",
+    "description": "Kelas gratis untuk pemula yang ingin mulai berkarier di bidang data. Materi berfokus pada studi kasus penjualan, retensi pelanggan, dan pembuatan laporan metrik bisnis yang akurat.",
+    "category": "data-analitik",
+    "categoryLabel": "Data & Analitik",
+    "level": "Pemula",
+    "price": 0,
+    "coverImage": "/images/course-data-analytics.svg",
+    "instructorId": "inst-rizky",
+    "rating": 4.8,
+    "reviewCount": 420,
+    "studentCount": 2950,
+    "totalMinutes": 140,
+    "updatedAt": "2026-10-01",
+    "isPopular": true,
+    "outcomes": [
+      "Menulis query SELECT, WHERE, GROUP BY, dan HAVING dengan benar",
+      "Menggabungkan tabel pelanggan dan transaksi menggunakan INNER & LEFT JOIN",
+      "Menghitung KPI bisnis dasar seperti omzet bersih dan rata-rata transaksi",
+      "Menyusun narasi insight data yang siap dipresentasikan"
+    ],
+    "modules": [
+      {
+        "id": "mod-sql-1",
+        "title": "Modul 1: Fondasi Query SQL",
+        "description": "Memahami struktur tabel relasional dan penyaringan data.",
+        "lessons": [
+          {
+            "id": "les-sql-1",
+            "title": "SELECT, WHERE, dan ORDER BY",
+            "type": "video",
+            "durationMinutes": 35,
+            "isPreview": true,
+            "summary": "Cara paling efektif mengambil kolom yang relevan, memfilter periode waktu, dan mengurutkan temuan data.",
+            "keyPoints": [
+              "Hindari SELECT * pada tabel produksi berukuran besar.",
+              "Gunakan filter tanggal inklusif-eksklusif agar transaksi tidak terpotong.",
+              "Urutkan hasil menggunakan ORDER BY untuk menemukan top performer."
+            ],
+            "readingBody": [
+              "Hampir seluruh tugas analis data harian dimulai dari menyaring tabel transaksi dengan tepat. Menyebutkan nama kolom secara eksplisit membuat query lebih cepat dan lebih mudah dibaca rekan setim.",
+              "Selalu periksa kondisi NULL dan format tanggal sebelum membuat kesimpulan dari hasil penyaringan."
+            ],
+            "codeSnippet": "SELECT customer_id, total_amount\nFROM orders\nWHERE status = 'paid' AND order_date >= '2026-01-01'\nORDER BY total_amount DESC\nLIMIT 20;",
+            "pdfTitle": "Cheat Sheet Query Dasar SQL",
+            "pdfFilename": "sql-modul-1-select-where.pdf",
+            "videoChapters": [
+              {
+                "timestampSec": 0,
+                "label": "Struktur Tabel Relasional",
+                "highlight": "Primary key, foreign key, dan tipe data"
+              },
+              {
+                "timestampSec": 110,
+                "label": "Filter Kondisi WHERE",
+                "highlight": "AND, OR, IN, dan BETWEEN"
+              },
+              {
+                "timestampSec": 220,
+                "label": "Sorting & Limitasi",
+                "highlight": "Menemukan 10 produk terlaris"
+              }
+            ]
+          },
+          {
+            "id": "les-sql-2",
+            "title": "Agregasi Data dengan GROUP BY",
+            "type": "reading",
+            "durationMinutes": 30,
+            "summary": "Mengubah baris transaksi mentah menjadi ringkasan bulanan menggunakan COUNT, SUM, AVG, dan HAVING.",
+            "keyPoints": [
+              "WHERE menyaring baris sebelum pengelompokan.",
+              "HAVING menyaring kelompok hasil agregasi.",
+              "Gunakan COALESCE untuk mencegah nilai NULL mengganggu laporan."
+            ],
+            "readingBody": [
+              "Fungsi agregasi meringkas ribuan baris data menjadi angka strategis yang bisa langsung dibaca pengambil keputusan. Pastikan setiap kolom non-agregat di SELECT tercantum di dalam GROUP BY.",
+              "Perbedaan klasik antara WHERE dan HAVING sering menjadi bahan tes kerja analis data. Ingat urutannya: WHERE bekerja lebih dulu pada data mentah, lalu GROUP BY, barulah HAVING."
+            ],
+            "codeSnippet": "SELECT category, COUNT(*) AS total_order, SUM(amount) AS revenue\nFROM orders\nGROUP BY category\nHAVING SUM(amount) > 5000000;",
+            "pdfTitle": "Panduan Agregasi & KPI Bisnis",
+            "pdfFilename": "sql-modul-1-agregasi.pdf"
+          }
+        ]
+      },
+      {
+        "id": "mod-sql-2",
+        "title": "Modul 2: Relasi Tabel & Storytelling Data",
+        "description": "Menggabungkan sumber data berbeda dan menyampaikan insight.",
+        "lessons": [
+          {
+            "id": "les-sql-3",
+            "title": "INNER JOIN vs LEFT JOIN di Studi Kasus",
+            "type": "video",
+            "durationMinutes": 45,
+            "summary": "Hindari kehilangan data penting akibat pemilihan jenis JOIN yang keliru saat membandingkan pelanggan aktif dan pasif.",
+            "keyPoints": [
+              "INNER JOIN hanya mengembalikan baris yang cocok di kedua tabel.",
+              "LEFT JOIN mempertahankan seluruh baris dari tabel kiri.",
+              "Selalu periksa jumlah baris sebelum dan sesudah JOIN untuk mencegah duplikasi."
+            ],
+            "readingBody": [
+              "Salah satu kesalahan paling umum pemula adalah memakai INNER JOIN saat ingin menghitung persentase pelanggan yang belum pernah bertransaksi. Karena tidak ada baris cocok di tabel orders, pelanggan tersebut hilang dari hasil.",
+              "Dengan LEFT JOIN dari tabel users ke orders dan memeriksa WHERE orders.id IS NULL, kita dapat segera mengidentifikasi segmen pelanggan yang perlu diaktifkan ulang."
+            ],
+            "codeSnippet": "SELECT u.name, COUNT(o.id) AS orders_count\nFROM users u\nLEFT JOIN orders o ON o.user_id = u.id\nGROUP BY u.id, u.name;",
+            "pdfTitle": "Diagram Visual Jenis JOIN SQL",
+            "pdfFilename": "sql-modul-2-join.pdf",
+            "videoChapters": [
+              {
+                "timestampSec": 0,
+                "label": "Konsep Kunci Relasi",
+                "highlight": "Menghubungkan users dan orders"
+              },
+              {
+                "timestampSec": 130,
+                "label": "Studi Kasus Pelanggan Pasif",
+                "highlight": "Menemukan baris NULL via LEFT JOIN"
+              }
+            ]
+          },
+          {
+            "id": "les-sql-4",
+            "title": "Menyajikan Temuan ke Manajemen",
+            "type": "reading",
+            "durationMinutes": 30,
+            "summary": "Struktur ringkas laporan 1 halaman: Konteks, Temuan Utama, Dampak Angka, dan Rekomendasi Aksi.",
+            "keyPoints": [
+              "Mulai presentasi dari kesimpulan utama, bukan detail query teknis.",
+              "Bandingkan angka saat ini dengan periode sebelumnya atau target.",
+              "Akhiri setiap grafik dengan satu rekomendasi yang dapat dijalankan."
+            ],
+            "readingBody": [
+              "Angka yang akurat tidak akan berdampak jika sulit dipahami audiens non-teknis. Gunakan struktur sederhana: apa yang terjadi, mengapa itu penting, dan langkah apa yang disarankan minggu ini.",
+              "Selalu sertakan definisi metrik dan rentang tanggal pada catatan kaki grafik untuk menjaga kepercayaan tim."
+            ],
+            "pdfTitle": "Template Ringkasan Insight Data",
+            "pdfFilename": "sql-modul-2-storytelling.pdf"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q-sql-1",
+        "question": "Klausa mana yang digunakan untuk menyaring hasil SETELAH proses GROUP BY dilakukan?",
+        "options": ["WHERE", "HAVING", "ORDER BY", "DISTINCT"],
+        "correctIndex": 1,
+        "explanation": "HAVING bekerja pada hasil agregasi setelah GROUP BY, sedangkan WHERE menyaring baris mentah sebelumnya."
+      },
+      {
+        "id": "q-sql-2",
+        "question": "Untuk melihat semua daftar pelanggan termasuk yang belum pernah membeli produk, jenis JOIN mana yang tepat?",
+        "options": [
+          "INNER JOIN dari users ke orders",
+          "LEFT JOIN dari users ke orders",
+          "CROSS JOIN tanpa kondisi",
+          "DELETE JOIN"
+        ],
+        "correctIndex": 1,
+        "explanation": "LEFT JOIN mempertahankan seluruh baris dari tabel users meski tidak memiliki pasangan transaksi di tabel orders."
+      },
+      {
+        "id": "q-sql-3",
+        "question": "Mengapa praktik SELECT * sebaiknya dihindari pada tabel produksi besar?",
+        "options": [
+          "Membuat sintaks SQL menjadi tidak valid",
+          "Mengambil kolom yang tidak perlu sehingga membebani memori dan jaringan",
+          "Menghapus primary key tabel",
+          "Tidak bisa dipakai bersama WHERE"
+        ],
+        "correctIndex": 1,
+        "explanation": "Menyebut kolom yang dibutuhkan membuat query lebih efisien, cepat, dan mudah dipelihara."
+      },
+      {
+        "id": "q-sql-4",
+        "question": "Apa urutan terbaik saat menyampaikan hasil analisis data ke pimpinan bisnis?",
+        "options": [
+          "Menampilkan kode query lengkap selama 15 menit",
+          "Kesimpulan utama, perbandingan metrik, lalu rekomendasi aksi",
+          "Daftar error database mentah",
+          "Urutan acak sesuai file CSV"
+        ],
+        "correctIndex": 1,
+        "explanation": "Pimpinan membutuhkan ringkasan dampak bisnis dan opsi tindakan yang jelas sejak awal."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "rev-sql-1",
+        "studentName": "Dwi Cahyo",
+        "role": "Staff Administrasi",
+        "rating": 5,
+        "comment": "Kelas gratis tetapi kualitas materinya setara bootcamp. Saya jadi paham beda WHERE dan HAVING.",
+        "date": "2026-10-03"
+      }
+    ]
+  },
+  {
+    "id": "crs-ui-ux",
+    "slug": "desain-sistem-ui-ux-aksesibel",
+    "code": "UXD",
+    "title": "Desain Sistem & UI/UX Aksesibel",
+    "subtitle": "Rancang komponen antarmuka konsisten, tipografi terbaca, dan warna ramah aksesibilitas.",
+    "description": "Pelajari cara menerjemahkan kebutuhan pengguna menjadi wireframe, token warna, skala tipografi, dan komponen UI siap serah terima ke developer frontend.",
+    "category": "desain-ui-ux",
+    "categoryLabel": "Desain UI/UX",
+    "level": "Pemula",
+    "price": 149000,
+    "originalPrice": 249000,
+    "coverImage": "/images/course-ui-ux.svg",
+    "instructorId": "inst-nadia",
+    "rating": 4.9,
+    "reviewCount": 204,
+    "studentCount": 1420,
+    "totalMinutes": 160,
+    "updatedAt": "2026-10-18",
+    "isPopular": true,
+    "outcomes": [
+      "Menyusun hirarki visual dan ritme spasi yang rapi di layar mobile maupun desktop",
+      "Memilih pasangan warna dengan rasio kontras standar WCAG AA",
+      "Merancang state komponen lengkap: default, hover, focus, loading, empty, dan error",
+      "Menyiapkan dokumentasi design token untuk kolaborasi mulus dengan developer"
+    ],
+    "modules": [
+      {
+        "id": "mod-ux-1",
+        "title": "Modul 1: Prinsip Visual & Design Tokens",
+        "description": "Membangun fondasi tipografi, warna semantik, dan grid responsif.",
+        "lessons": [
+          {
+            "id": "les-ux-1",
+            "title": "Token Warna Semantik & Kontras WCAG",
+            "type": "video",
+            "durationMinutes": 40,
+            "isPreview": true,
+            "summary": "Cara menamai warna berdasarkan fungsi (primary, surface, muted, danger) agar mendukung tema terang dan gelap.",
+            "keyPoints": [
+              "Rasio kontras minimum teks normal adalah 4.5:1 terhadap latar belakang.",
+              "Gunakan nama token berbasis fungsi, bukan nama warna literal.",
+              "Uji mode gelap secara terpisah agar mata tetap nyaman saat membaca lama."
+            ],
+            "readingBody": [
+              "Sistem warna yang tangguh memisahkan palet mentah dari token semantik. Saat tombol utama berubah dari biru ke teal, tim cukup memperbarui satu variabel tanpa membongkar puluhan layar.",
+              "Pastikan state error dan success tidak hanya dibedakan oleh warna, melainkan juga disertai ikon atau label teks jelas."
+            ],
+            "pdfTitle": "Panduan Kontras Warna & Token UI",
+            "pdfFilename": "ux-modul-1-tokens.pdf",
+            "videoChapters": [
+              {
+                "timestampSec": 0,
+                "label": "Token Primitif vs Semantik",
+                "highlight": "Skala warna yang siap dark mode"
+              },
+              {
+                "timestampSec": 150,
+                "label": "Memeriksa Rasio WCAG AA",
+                "highlight": "Membaca teks nyaman di semua kondisi layar"
+              }
+            ]
+          },
+          {
+            "id": "les-ux-2",
+            "title": "Grid Mobile-First & Skala Tipografi",
+            "type": "reading",
+            "durationMinutes": 40,
+            "summary": "Menentukan ukuran font, tinggi baris, dan jarak antar elemen untuk keterbacaan optimal.",
+            "keyPoints": [
+              "Panjang baris bacaan ideal berada di kisaran 50–75 karakter.",
+              "Target sentuh tombol di perangkat mobile minimal 44x44 px.",
+              "Batasi jumlah ukuran heading agar hirarki langsung terasa."
+            ],
+            "readingBody": [
+              "Merancang dari layar kecil memaksa desainer memprioritaskan informasi paling penting terlebih dahulu. Saat layar melebar, ruang ekstra dapat dipakai untuk navigasi samping atau kolom pendukung.",
+              "Gunakan line-height longgar (1.5–1.65) pada paragraf panjang dan sedikit lebih rapat (1.15–1.25) pada judul besar."
+            ],
+            "pdfTitle": "Lembar Acuan Grid & Tipografi",
+            "pdfFilename": "ux-modul-1-grid.pdf"
+          }
+        ]
+      },
+      {
+        "id": "mod-ux-2",
+        "title": "Modul 2: State Komponen & Handoff Developer",
+        "description": "Menjamin desain mudah diimplementasikan tanpa ambiguitas.",
+        "lessons": [
+          {
+            "id": "les-ux-3",
+            "title": "Merancang Empty, Loading & Error State",
+            "type": "video",
+            "durationMinutes": 45,
+            "summary": "Desain produk profesional tidak hanya menampilkan layar penuh data sempurna.",
+            "keyPoints": [
+              "Empty state harus mengarahkan pengguna ke tindakan pertama yang jelas.",
+              "Gunakan skeleton loader dengan proporsi serupa konten akhir.",
+              "Pesan error wajib menyebut penyebab singkat dan cara memperbaikinya."
+            ],
+            "readingBody": [
+              "Sebagian besar pengalaman buruk pengguna muncul pada kondisi pinggiran seperti koneksi lambat, pencarian tanpa hasil, atau form gagal terkirim. Merancang state ini sejak awal menghemat banyak waktu revisi saat development.",
+              "Hindari pesan error kaku seperti 'Error 500'; berikan konteks ramah dan tombol coba lagi yang jelas."
+            ],
+            "pdfTitle": "Checklist 8 State Komponen UI",
+            "pdfFilename": "ux-modul-2-states.pdf",
+            "videoChapters": [
+              {
+                "timestampSec": 0,
+                "label": "Mengapa Empty State Penting",
+                "highlight": "Mengubah layar kosong menjadi panduan aksi"
+              },
+              {
+                "timestampSec": 140,
+                "label": "Pola Microcopy Error",
+                "highlight": "Solutif, singkat, dan tanpa menyalahkan pengguna"
+              }
+            ]
+          },
+          {
+            "id": "les-ux-4",
+            "title": "Dokumentasi Handoff & Review Desain",
+            "type": "reading",
+            "durationMinutes": 35,
+            "summary": "Format catatan singkat agar developer memahami perilaku responsif dan interaksi komponen.",
+            "keyPoints": [
+              "Catat perilaku breakpoint mobile, tablet, dan desktop.",
+              "Lampirkan contoh teks panjang untuk mengantisipasi overflow.",
+              "Lakukan design QA bersama setelah implementasi staging selesai."
+            ],
+            "readingBody": [
+              "Komunikasi terbaik antara desainer dan developer terjadi lewat dokumentasi yang ringkas namun eksplisit. Fokus pada aturan layout, kondisi tampil/sembunyi, dan aturan validasi input.",
+              "Sertakan contoh data nyata dalam bahasa Indonesia karena panjang kata sering berbeda dibanding teks placeholder bahasa Inggris."
+            ],
+            "pdfTitle": "Template Checklist Handoff UI/UX",
+            "pdfFilename": "ux-modul-2-handoff.pdf"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q-ux-1",
+        "question": "Berapa rasio kontras minimum standar WCAG AA untuk teks paragraf berukuran normal?",
+        "options": ["2.0 : 1", "3.0 : 1", "4.5 : 1", "10.0 : 1"],
+        "correctIndex": 2,
+        "explanation": "WCAG AA menetapkan rasio kontras minimal 4.5:1 untuk teks ukuran normal agar tetap mudah dibaca."
+      },
+      {
+        "id": "q-ux-2",
+        "question": "Mengapa penamaan token warna semantik seperti --primary lebih disarankan daripada --blue-500?",
+        "options": [
+          "Agar file CSS lebih panjang",
+          "Memudahkan perubahan tema dan dark mode tanpa mengganti nama di semua komponen",
+          "Karena browser hanya mendukung nama primary",
+          "Agar rasio kontras otomatis selalu 10:1"
+        ],
+        "correctIndex": 1,
+        "explanation": "Token semantik memisahkan peran UI dari nilai hex konkret sehingga konsisten di light maupun dark theme."
+      },
+      {
+        "id": "q-ux-3",
+        "question": "Berapa ukuran minimum target sentuh tombol di perangkat layar sentuh agar nyaman ditekan?",
+        "options": ["16 x 16 px", "24 x 24 px", "44 x 44 px", "120 x 120 px"],
+        "correctIndex": 2,
+        "explanation": "Target sentuh minimal sekitar 44x44 px mengurangi risiko salah ketuk di perangkat mobile."
+      },
+      {
+        "id": "q-ux-4",
+        "question": "Apa tujuan utama merancang empty state pada halaman dashboard atau hasil pencarian?",
+        "options": [
+          "Menghabiskan ruang layar yang kosong",
+          "Menjelaskan kondisi saat ini dan memandu pengguna ke langkah berikutnya",
+          "Menyembunyikan tombol navigasi",
+          "Menghapus data lama secara otomatis"
+        ],
+        "correctIndex": 1,
+        "explanation": "Empty state yang baik membantu pengguna memahami alasan data kosong dan memberi tindakan lanjutan yang relevan."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "rev-ux-1",
+        "studentName": "Lestari Putri",
+        "role": "UI Designer",
+        "rating": 5,
+        "comment": "Checklist 8 state komponen langsung memperbaiki kualitas handoff tim desain kami ke engineer.",
+        "date": "2026-10-14"
+      }
+    ]
+  },
+  {
+    "id": "crs-digital-marketing",
+    "slug": "strategi-konten-digital-marketing",
+    "code": "DGM",
+    "title": "Strategi Konten & Digital Marketing",
+    "subtitle": "Bangun funnel akuisisi organik, SEO dasar, copywriting persuasif, dan evaluasi konversi.",
+    "description": "Kuasai fondasi pemasaran digital untuk bisnis jasa, UMKM, maupun produk SaaS tanpa membakar anggaran iklan. Fokus pada konten bernilai dan pengukuran hasil nyata.",
+    "category": "pemasaran-digital",
+    "categoryLabel": "Pemasaran Digital",
+    "level": "Pemula",
+    "price": 129000,
+    "originalPrice": 219000,
+    "coverImage": "/images/course-digital-marketing.svg",
+    "instructorId": "inst-sari",
+    "rating": 4.8,
+    "reviewCount": 165,
+    "studentCount": 1190,
+    "totalMinutes": 130,
+    "updatedAt": "2026-09-25",
+    "isPopular": true,
+    "outcomes": [
+      "Memetakan perjalanan audiens dari Awareness hingga Conversion",
+      "Meriset kata kunci SEO dasar dan menyusun kalender konten bulanan",
+      "Menulis headline dan CTA yang jelas serta relevan dengan masalah audiens",
+      "Membaca metrik CTR, conversion rate, dan retensi konten"
+    ],
+    "modules": [
+      {
+        "id": "mod-dgm-1",
+        "title": "Modul 1: Funnel Konten & Riset Audiens",
+        "description": "Menyusun pesan tepat untuk setiap tahap keputusan pelanggan.",
+        "lessons": [
+          {
+            "id": "les-dgm-1",
+            "title": "Memahami Funnel TOFU, MOFU, dan BOFU",
+            "type": "video",
+            "durationMinutes": 35,
+            "isPreview": true,
+            "summary": "Perbedaan jenis konten edukasi, perbandingan solusi, dan ajakan konversi.",
+            "keyPoints": [
+              "TOFU berfokus pada edukasi dan menjangkau audiens baru.",
+              "MOFU membangun kepercayaan lewat studi kasus dan panduan mendalam.",
+              "BOFU menghapus keraguan terakhir lewat bukti sosial dan CTA jelas."
+            ],
+            "readingBody": [
+              "Banyak kampanye gagal karena langsung menawarkan produk ke audiens yang belum mengenal masalahnya. Dengan memetakan konten sesuai tahap funnel, setiap artikel dan unggahan memiliki tujuan terukur.",
+              "Evaluasi konten TOFU dengan metrik jangkauan dan waktu baca, sementara BOFU dinilai dari rasio konversi."
+            ],
+            "pdfTitle": "Worksheet Pemetaan Funnel Konten",
+            "pdfFilename": "dgm-modul-1-funnel.pdf",
+            "videoChapters": [
+              {
+                "timestampSec": 0,
+                "label": "Kesalahan Umum Konten Promosi",
+                "highlight": "Mengapa jualan langsung sering diabaikan"
+              },
+              {
+                "timestampSec": 120,
+                "label": "Contoh Konten per Tahap",
+                "highlight": "Menentukan CTA yang selaras"
+              }
+            ]
+          },
+          {
+            "id": "les-dgm-2",
+            "title": "Riset Kata Kunci & SEO Halaman Utama",
+            "type": "reading",
+            "durationMinutes": 30,
+            "summary": "Cara menentukan topik artikel yang dicari calon pelanggan setiap bulan.",
+            "keyPoints": [
+              "Prioritaskan kata kunci long-tail dengan niat pencarian jelas.",
+              "Gunakan satu H1 deskriptif dan struktur subjudul H2/H3 logis.",
+              "Tulis meta description yang merangkum manfaat halaman dalam 140–155 karakter."
+            ],
+            "readingBody": [
+              "SEO yang efektif dimulai dari memahami bahasa asli pelanggan saat mengetik pertanyaan di mesin pencari. Gunakan kombinasi pertanyaan 'cara', 'perbandingan', dan 'panduan' untuk menangkap trafik relevan.",
+              "Kualitas konten dan kecepatan halaman berperan besar menjaga pembaca tetap bertahan dan menjelajahi halaman lain."
+            ],
+            "pdfTitle": "Checklist Optimasi SEO On-Page",
+            "pdfFilename": "dgm-modul-1-seo.pdf"
+          }
+        ]
+      },
+      {
+        "id": "mod-dgm-2",
+        "title": "Modul 2: Copywriting & Evaluasi Metrik",
+        "description": "Menulis pesan persuasif dan membaca efektivitas kampanye.",
+        "lessons": [
+          {
+            "id": "les-dgm-3",
+            "title": "Menulis Headline & CTA Bernilai Jelas",
+            "type": "video",
+            "durationMinutes": 35,
+            "summary": "Rumus praktis menyusun judul dan tombol ajakan yang meningkatkan klik tanpa clickbait.",
+            "keyPoints": [
+              "Tonjolkan hasil spesifik yang dicapai pembaca.",
+              "Gunakan kata kerja aktif pada tombol CTA.",
+              "Kurangi hambatan dengan menjelaskan apa yang terjadi setelah tombol diklik."
+            ],
+            "readingBody": [
+              "Headline yang baik menjanjikan manfaat konkret dalam satu kalimat singkat. Hindari jargon berlebihan atau klaim hiperbola yang justru menurunkan kredibilitas merek.",
+              "Uji dua variasi kalimat utama secara bergantian untuk mengetahui mana yang paling efektif mendorong pendaftaran."
+            ],
+            "pdfTitle": "Bank Rumus Headline & CTA",
+            "pdfFilename": "dgm-modul-2-copy.pdf",
+            "videoChapters": [
+              {
+                "timestampSec": 0,
+                "label": "Struktur Manfaat vs Fitur",
+                "highlight": "Berbicara memakai sudut pandang pelanggan"
+              },
+              {
+                "timestampSec": 115,
+                "label": "Evaluasi CTR Halaman",
+                "highlight": "Membaca perbaikan konversi secara realistis"
+              }
+            ]
+          },
+          {
+            "id": "les-dgm-4",
+            "title": "Mengukur Performa & Iterasi Bulanan",
+            "type": "reading",
+            "durationMinutes": 30,
+            "summary": "Membangun dashboard evaluasi sederhana agar setiap eksperimen pemasaran menghasilkan pembelajaran.",
+            "keyPoints": [
+              "Fokus pada 3 metrik utama agar tim tidak tenggelam dalam data.",
+              "Catat hipotesis sebelum menjalankan kampanye baru.",
+              "Gandakan format konten yang terbukti mendatangkan konversi."
+            ],
+            "readingBody": [
+              "Trafik tinggi tanpa konversi adalah metrik semu. Padukan pemantauan jangkauan dengan rasio pendaftaran, penyelesaian halaman, dan kualitas prospek.",
+              "Evaluasi rutin sebulan sekali sudah cukup bagi tim kecil untuk terus menajamkan strategi konten."
+            ],
+            "pdfTitle": "Template Laporan Evaluasi Kampanye",
+            "pdfFilename": "dgm-modul-2-metrik.pdf"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q-dgm-1",
+        "question": "Tahap funnel mana yang paling cocok diisi dengan konten studi kasus dan perbandingan solusi?",
+        "options": [
+          "TOFU (Top of Funnel)",
+          "MOFU (Middle of Funnel)",
+          "Post-Churn",
+          "Spam Broadcast"
+        ],
+        "correctIndex": 1,
+        "explanation": "MOFU bertujuan membangun pertimbangan dan kepercayaan bagi audiens yang sudah memahami masalahnya."
+      },
+      {
+        "id": "q-dgm-2",
+        "question": "Mengapa kata kunci long-tail sering efektif untuk website baru?",
+        "options": [
+          "Karena tidak perlu konten berkualitas",
+          "Persaingan lebih terfokus dan niat pencarian pengunjung lebih spesifik",
+          "Karena otomatis masuk peringkat 1 tanpa SEO",
+          "Karena tidak membutuhkan meta description"
+        ],
+        "correctIndex": 1,
+        "explanation": "Kata kunci lebih spesifik cenderung memiliki persaingan lebih rendah dan tingkat konversi lebih tinggi."
+      },
+      {
+        "id": "q-dgm-3",
+        "question": "Ciri tombol Call-to-Action (CTA) yang efektif adalah...",
+        "options": [
+          "Menggunakan teks samar seperti 'Klik'",
+          "Memakai kata kerja aktif yang menjelaskan langkah berikutnya",
+          "Menyembunyikannya di bagian bawah footer",
+          "Memasang 10 tombol berbeda warna berdampingan"
+        ],
+        "correctIndex": 1,
+        "explanation": "CTA dengan kata kerja spesifik membantu pengunjung memahami manfaat dan hasil dari klik mereka."
+      },
+      {
+        "id": "q-dgm-4",
+        "question": "Apa yang dimaksud metrik semu (vanity metric) dalam pemasaran digital?",
+        "options": [
+          "Conversion rate yang terukur",
+          "Angka besar seperti tayangan yang tidak berbanding lurus dengan hasil bisnis",
+          "Jumlah pelanggan berbayar",
+          "Pendapatan bersih bulanan"
+        ],
+        "correctIndex": 1,
+        "explanation": "Vanity metrics terlihat mengesankan namun tidak menggambarkan pertumbuhan nyata atau konversi bisnis."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "rev-dgm-1",
+        "studentName": "Wawan Setiawan",
+        "role": "Pemilik Brand Lokal",
+        "rating": 5,
+        "comment": "Ringkas, langsung ke inti, dan worksheet PDF-nya memudahkan tim konten kami menyusun rencana bulanan.",
+        "date": "2026-09-20"
+      }
+    ]
+  },
+  {
+    "id": "crs-product-mgmt",
+    "slug": "manajemen-produk-digital-praktis",
+    "code": "PMD",
+    "title": "Manajemen Produk Digital Praktis",
+    "subtitle": "Kelola riset pengguna, penulisan PRD efektif, prioritas roadmap, dan kolaborasi lintas tim.",
+    "description": "Program mendalam bagi Product Manager, Business Analyst, atau Founder untuk mengubah masalah pelanggan menjadi fitur produk terukur dengan eksekusi terarah.",
+    "category": "manajemen-produk",
+    "categoryLabel": "Manajemen Produk",
+    "level": "Mahir",
+    "price": 249000,
+    "originalPrice": 399000,
+    "coverImage": "/images/course-product-mgmt.svg",
+    "instructorId": "inst-sari",
+    "rating": 4.9,
+    "reviewCount": 142,
+    "studentCount": 860,
+    "totalMinutes": 210,
+    "updatedAt": "2026-10-20",
+    "isPopular": true,
+    "outcomes": [
+      "Menulis Product Requirements Document (PRD) yang tajam dan mudah dieksekusi",
+      "Memprioritaskan backlog memakai kerangka RICE dan Impact vs Effort",
+      "Merancang eksperimen MVP dan metrik keberhasilan fitur",
+      "Memfasilitasi sinkronisasi desain, engineering, dan bisnis"
+    ],
+    "modules": [
+      {
+        "id": "mod-pmd-1",
+        "title": "Modul 1: Discovery & Penulisan PRD",
+        "description": "Memvalidasi masalah sebelum menulis satu baris kode pun.",
+        "lessons": [
+          {
+            "id": "les-pmd-1",
+            "title": "Menyusun PRD Tajam Bebas Ambiguitas",
+            "type": "video",
+            "durationMinutes": 50,
+            "isPreview": true,
+            "summary": "Anatomi dokumen spesifikasi fitur yang disukai engineer dan desainer.",
+            "keyPoints": [
+              "Mulai dari pernyataan masalah dan bukti riset pengguna.",
+              "Tulis acceptance criteria spesifik yang dapat diuji QA.",
+              "Cantumkan bagian out-of-scope agar cakupan sprint tidak melebar."
+            ],
+            "readingBody": [
+              "Dokumen PRD yang efektif bukan karangan panjang, melainkan kesepakatan bersama mengenai masalah yang dipecahkan, target metrik, batasan ruang lingkup, dan kriteria selesai.",
+              "Selalu libatkan tech lead dan desainer saat review awal agar risiko teknis terdeteksi sebelum sprint dimulai."
+            ],
+            "pdfTitle": "Template PRD 1 Halaman Siap Pakai",
+            "pdfFilename": "pmd-modul-1-prd.pdf",
+            "videoChapters": [
+              {
+                "timestampSec": 0,
+                "label": "Struktur Masalah & Tujuan",
+                "highlight": "Menghindari solusi prematur"
+              },
+              {
+                "timestampSec": 180,
+                "label": "Acceptance Criteria Terukur",
+                "highlight": "Membuat definisi selesai yang jelas"
+              }
+            ]
+          },
+          {
+            "id": "les-pmd-2",
+            "title": "Kerangka Prioritas RICE Scoring",
+            "type": "reading",
+            "durationMinutes": 55,
+            "summary": "Mengambil keputusan roadmap objektif menggunakan Reach, Impact, Confidence, dan Effort.",
+            "keyPoints": [
+              "Reach mengukur jumlah pengguna terdampak per periode.",
+              "Confidence menahan asumsi tanpa data riset kuat.",
+              "Effort dihitung bersama tim teknis dalam satuan orang-minggu."
+            ],
+            "readingBody": [
+              "Ketika setiap pemangku kepentingan menganggap fiturnya paling mendesak, kerangka RICE membantu tim berdiskusi berdasarkan angka transparan bukan suara paling keras.",
+              "Skor RICE bukanlah aturan kaku; gunakan sebagai pemantik diskusi untuk menyelaraskan strategi kuartal."
+            ],
+            "pdfTitle": "Kalkulator & Panduan RICE Scoring",
+            "pdfFilename": "pmd-modul-1-rice.pdf"
+          }
+        ]
+      },
+      {
+        "id": "mod-pmd-2",
+        "title": "Modul 2: Eksekusi Sprint & Metrik Produk",
+        "description": "Menilai dampak fitur setelah rilis dan merencanakan iterasi.",
+        "lessons": [
+          {
+            "id": "les-pmd-3",
+            "title": "Menentukan North Star & Guardrail Metric",
+            "type": "video",
+            "durationMinutes": 55,
+            "summary": "Menjaga keseimbangan antara pertumbuhan penggunaan dan kualitas pengalaman pelanggan.",
+            "keyPoints": [
+              "North Star merepresentasikan nilai inti yang diterima pengguna.",
+              "Guardrail metric mencegah optimasi jangka pendek yang merugikan.",
+              "Ukur adopsi fitur dalam 7, 14, dan 30 hari setelah peluncuran."
+            ],
+            "readingBody": [
+              "Untuk platform e-learning, jumlah pengguna yang terdaftar belum cukup. Metrik yang lebih sehat adalah jumlah siswa yang menyelesaikan kelas dan lulus evaluasi karena mencerminkan manfaat nyata.",
+              "Guardrail metric seperti tingkat keluhan atau rasio error memastikan pertumbuhan tidak mengorbankan stabilitas."
+            ],
+            "pdfTitle": "Panduan Metrik Produk & Retensi",
+            "pdfFilename": "pmd-modul-2-metrik.pdf",
+            "videoChapters": [
+              {
+                "timestampSec": 0,
+                "label": "Memilih North Star Metric",
+                "highlight": "Menyelaraskan seluruh fungsi tim"
+              },
+              {
+                "timestampSec": 160,
+                "label": "Evaluasi Pasca Rilis",
+                "highlight": "Menentukan lanjut iterasi atau hentikan fitur"
+              }
+            ]
+          },
+          {
+            "id": "les-pmd-4",
+            "title": "Retrospektif Rilis & Manajemen Stakeholder",
+            "type": "reading",
+            "durationMinutes": 50,
+            "summary": "Strategi menjaga ekspektasi manajemen saat terjadi perubahan prioritas di tengah kuartal.",
+            "keyPoints": [
+              "Komunikasikan trade-off secara jujur saat muncul permintaan baru.",
+              "Bagikan ringkasan rilis singkat yang fokus pada dampak pengguna.",
+              "Jadikan retrospektif ruang aman untuk memperbaiki proses kerja."
+            ],
+            "readingBody": [
+              "Setiap kali sebuah item baru masuk sprint berjalan, harus ada item lain yang digeser agar kualitas eksekusi tidak runtuh. Menunjukkan opsi trade-off membantu pimpinan membuat keputusan cepat.",
+              "Dokumentasikan pembelajaran dari fitur yang gagal mencapai target sebagai investasi riset tim."
+            ],
+            "pdfTitle": "Playbook Komunikasi Stakeholder",
+            "pdfFilename": "pmd-modul-2-stakeholder.pdf"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q-pmd-1",
+        "question": "Apa tujuan utama mencantumkan bagian 'Out of Scope' di dalam dokumen PRD?",
+        "options": [
+          "Memperlambat proses desain",
+          "Mencegah pelebaran ruang lingkup kerja di luar kesepakatan sprint",
+          "Menghapus semua acceptance criteria",
+          "Mengurangi jumlah pengguna produk"
+        ],
+        "correctIndex": 1,
+        "explanation": "Out of scope memperjelas fitur yang sengaja ditunda agar tim tetap fokus merilis target utama tepat waktu."
+      },
+      {
+        "id": "q-pmd-2",
+        "question": "Dalam rumus prioritas RICE, komponen mana yang berfungsi sebagai pembagi skor?",
+        "options": ["Reach", "Impact", "Confidence", "Effort"],
+        "correctIndex": 3,
+        "explanation": "Rumus RICE adalah (Reach x Impact x Confidence) / Effort sehingga fitur bernilai tinggi dengan usaha terukur muncul di atas."
+      },
+      {
+        "id": "q-pmd-3",
+        "question": "Apa fungsi Guardrail Metric dalam pengembangan fitur?",
+        "options": [
+          "Mempercantik slide presentasi",
+          "Mencegah perbaikan satu angka yang justru merusak kualitas atau stabilitas lain",
+          "Menggantikan peran QA engineer",
+          "Menentukan harga jual produk"
+        ],
+        "correctIndex": 1,
+        "explanation": "Guardrail metric bertindak sebagai pagar pengaman seperti tingkat error atau keluhan pengguna."
+      },
+      {
+        "id": "q-pmd-4",
+        "question": "Bagaimana respons terbaik PM saat ada permintaan fitur mendesak di tengah sprint berjalan?",
+        "options": [
+          "Menerima semua tanpa berdiskusi dengan engineering",
+          "Memaparkan trade-off kapasitas dan menyepakati fitur yang digeser",
+          "Menghapus sesi pengujian QA",
+          "Mengabaikan permintaan tersebut"
+        ],
+        "correctIndex": 1,
+        "explanation": "Diskusi trade-off menjaga kesehatan tim dan memastikan target utama tetap terukur."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "rev-pmd-1",
+        "studentName": "Hendri Gunawan",
+        "role": "Product Manager",
+        "rating": 5,
+        "comment": "Template PRD dan cara memetakan RICE sangat aplikatif untuk mengelola tim lintas fungsi.",
+        "date": "2026-10-16"
+      }
+    ]
+  },
+  {
+    "id": "crs-excel-office",
+    "slug": "excel-otomatisasi-laporan-kerja",
+    "code": "XLS",
+    "title": "Excel & Otomatisasi Laporan Kerja",
+    "subtitle": "Kuasai rumus lookup modern, PivotTable, dan dashboard ringkas untuk menghemat jam kerja harian.",
+    "description": "Kelas gratis siap pakai untuk pelajar, staf administrasi, keuangan, dan operasional yang ingin mengolah tabel rapi serta membuat laporan otomatis tanpa rumus berantakan.",
+    "category": "produktivitas-karier",
+    "categoryLabel": "Produktivitas & Karier",
+    "level": "Pemula",
+    "price": 0,
+    "coverImage": "/images/course-excel-office.svg",
+    "instructorId": "inst-rizky",
+    "rating": 4.9,
+    "reviewCount": 510,
+    "studentCount": 3620,
+    "totalMinutes": 115,
+    "updatedAt": "2026-10-05",
+    "isPopular": true,
+    "outcomes": [
+      "Membersihkan data mentah berantakan secara cepat dan rapi",
+      "Menggunakan XLOOKUP/INDEX-MATCH, SUMIFS, dan IFERROR dengan percaya diri",
+      "Membangun ringkasan dinamis menggunakan PivotTable dan Slicer",
+      "Menyusun halaman laporan siap cetak untuk rapat mingguan"
+    ],
+    "modules": [
+      {
+        "id": "mod-xls-1",
+        "title": "Modul 1: Kebersihan Data & Rumus Penting",
+        "description": "Fondasi spreadsheet yang tahan error dan mudah diaudit.",
+        "lessons": [
+          {
+            "id": "les-xls-1",
+            "title": "Rumus Lookup Modern & Agregasi Bersyarat",
+            "type": "video",
+            "durationMinutes": 35,
+            "isPreview": true,
+            "summary": "Gantikan pekerjaan salin-tempel manual dengan XLOOKUP, SUMIFS, dan COUNTIFS yang dinamis.",
+            "keyPoints": [
+              "Gunakan format Excel Table agar rentang rumus otomatis meluas saat baris ditambah.",
+              "Bungkus lookup dengan nilai fallback ramah bila kode belum ditemukan.",
+              "Pisahkan sheet Data Mentah, Kalkulasi, dan Ringkasan Laporan."
+            ],
+            "readingBody": [
+              "Spreadsheet yang rapi mudah diperbarui siapa saja di tim Anda. Hindari menggabungkan sel (merge cells) di dalam tabel sumber data agar rumus dan PivotTable bekerja normal.",
+              "Dengan SUMIFS, Anda dapat menjumlahkan penjualan berdasarkan bulan, cabang, dan status pembayaran dalam satu baris rumus bersih."
+            ],
+            "codeSnippet": "=SUMIFS(Orders[Total], Orders[Status], \"Lunas\", Orders[Cabang], \"Jakarta\")",
+            "pdfTitle": "Kumpulan Rumus Excel Wajib Kerja",
+            "pdfFilename": "xls-modul-1-rumus.pdf",
+            "videoChapters": [
+              {
+                "timestampSec": 0,
+                "label": "Struktur Tabel yang Sehat",
+                "highlight": "Menghindari merge cells pada data mentah"
+              },
+              {
+                "timestampSec": 110,
+                "label": "Praktik SUMIFS & XLOOKUP",
+                "highlight": "Menghubungkan master harga dengan transaksi"
+              }
+            ]
+          },
+          {
+            "id": "les-xls-2",
+            "title": "Membersihkan Teks & Format Tanggal",
+            "type": "reading",
+            "durationMinutes": 25,
+            "summary": "Gunakan TRIM, CLEAN, dan Text to Columns untuk merapikan hasil ekspor sistem.",
+            "keyPoints": [
+              "Spasi tersembunyi di ujung teks sering membuat lookup gagal cocok.",
+              "Simpan tanggal sebagai nilai tanggal asli, bukan teks biasa.",
+              "Aktifkan Data Validation untuk mencegah salah ketik kategori."
+            ],
+            "readingBody": [
+              "Delapan puluh persen kegagalan rumus di kantor disebabkan oleh data kotor dari hasil ekspor CSV. Gunakan kombinasi TRIM untuk membuang spasi berlebih dan pastikan format angka tidak tersimpan sebagai teks.",
+              "Setelah bersih, kunci format input dengan dropdown list menggunakan fitur Data Validation."
+            ],
+            "pdfTitle": "Checklist Pembersihan Data Spreadsheet",
+            "pdfFilename": "xls-modul-1-cleaning.pdf"
+          }
+        ]
+      },
+      {
+        "id": "mod-xls-2",
+        "title": "Modul 2: PivotTable & Dashboard Laporan",
+        "description": "Menyusun ringkasan interaktif yang cepat diperbarui.",
+        "lessons": [
+          {
+            "id": "les-xls-3",
+            "title": "PivotTable & Slicer Interaktif",
+            "type": "video",
+            "durationMinutes": 35,
+            "summary": "Buat laporan multi-dimensi dalam hitungan detik cukup dengan drag-and-drop field.",
+            "keyPoints": [
+              "Sumber PivotTable sebaiknya berasal dari Excel Table.",
+              "Hubungkan satu Slicer bulan ke beberapa PivotTable sekaligus.",
+              "Tekan Refresh All setiap kali data transaksi baru ditempel."
+            ],
+            "readingBody": [
+              "PivotTable adalah senjata tercepat untuk merangkum ribuan baris laporan tanpa menulis rumus kompleks berulang kali. Tambahkan Slicer agar rekan kerja bisa memfilter cabang atau periode hanya dengan satu klik.",
+              "Pastikan tidak ada baris kosong penuh di tengah tabel sumber agar pembacaan rentang data akurat."
+            ],
+            "pdfTitle": "Panduan PivotTable & Dashboard Ringkas",
+            "pdfFilename": "xls-modul-2-pivot.pdf",
+            "videoChapters": [
+              {
+                "timestampSec": 0,
+                "label": "Menyusun Rows, Columns & Values",
+                "highlight": "Ringkasan cabang per kuartal"
+              },
+              {
+                "timestampSec": 120,
+                "label": "Menambah Slicer Interaktif",
+                "highlight": "Filter satu klik untuk presentasi"
+              }
+            ]
+          },
+          {
+            "id": "les-xls-4",
+            "title": "Format Laporan Siap Cetak & PDF",
+            "type": "reading",
+            "durationMinutes": 20,
+            "summary": "Mengatur print area, orientasi halaman, dan hirarki angka agar enak dibaca di rapat.",
+            "keyPoints": [
+              "Gunakan orientasi landscape untuk tabel lebih dari 6 kolom.",
+              "Sembunyikan gridlines pada halaman dashboard akhir.",
+              "Gunakan format angka ribuan konsisten dan warna penekanan seperlunya."
+            ],
+            "readingBody": [
+              "Sebelum mengekspor ke PDF, periksa Print Preview agar tidak ada satu kolom tersisa melompat ke halaman berikutnya. Gunakan opsi Fit All Columns on One Page bila perlu.",
+              "Laporan yang bersih dan ringkas membangun kredibilitas profesional saat dikirim ke atasan atau klien."
+            ],
+            "pdfTitle": "Checklist Cetak & Ekspor Laporan",
+            "pdfFilename": "xls-modul-2-print.pdf"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q-xls-1",
+        "question": "Mengapa penggunaan Merge Cells sebaiknya dihindari di dalam tabel data mentah?",
+        "options": [
+          "Membuat warna font berubah otomatis",
+          "Mengganggu pengurutan data, filter, rumus lookup, dan PivotTable",
+          "Menghapus isi file Excel",
+          "Tidak bisa dicetak pada kertas A4"
+        ],
+        "correctIndex": 1,
+        "explanation": "Tabel datar tanpa merge cells adalah syarat penting agar filter, sort, rumus, dan PivotTable berjalan akurat."
+      },
+      {
+        "id": "q-xls-2",
+        "question": "Fungsi Excel mana yang paling tepat untuk menghapus spasi berlebih di awal/akhir teks?",
+        "options": ["TRIM", "SUM", "NOW", "ROUND"],
+        "correctIndex": 0,
+        "explanation": "TRIM membersihkan spasi ganda dan spasi tersembunyi di ujung teks yang sering memicu gagal lookup."
+      },
+      {
+        "id": "q-xls-3",
+        "question": "Keuntungan utama mengubah rentang data biasa menjadi Excel Table sebelum membuat PivotTable adalah...",
+        "options": [
+          "Rumus otomatis terkunci password",
+          "Rentang sumber otomatis meluas ketika baris data baru ditambahkan",
+          "Ukuran file menjadi nol byte",
+          "Tidak perlu menekan Refresh sama sekali"
+        ],
+        "correctIndex": 1,
+        "explanation": "Excel Table mempermudah pembaruan laporan bulanan karena rentangnya dinamis mengikuti data baru."
+      },
+      {
+        "id": "q-xls-4",
+        "question": "Apa fungsi Slicer pada sebuah PivotTable?",
+        "options": [
+          "Menghapus baris duplikat permanen",
+          "Menyediakan tombol filter visual interaktif yang mudah diklik",
+          "Mengonversi tabel menjadi file audio",
+          "Mengubah rumus menjadi teks biasa"
+        ],
+        "correctIndex": 1,
+        "explanation": "Slicer memudahkan penyajian dashboard karena filter dapat diterapkan secara cepat dan jelas."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "rev-xls-1",
+        "studentName": "Siti Aminah",
+        "role": "Staff Keuangan",
+        "rating": 5,
+        "comment": "Rekap bulanan yang biasanya makan 3 jam sekarang selesai dalam 15 menit berkat PivotTable dan Slicer.",
+        "date": "2026-10-10"
+      }
+    ]
+  }
+]

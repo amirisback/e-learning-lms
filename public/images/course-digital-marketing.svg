@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="g4" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#075985"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#g4)"/>
+  <circle cx="520" cy="270" r="140" fill="#0f766e" fill-opacity="0.3"/>
+  <rect x="82" y="64" width="476" height="232" rx="20" fill="#ffffff" fill-opacity="0.96"/>
+  <rect x="118" y="102" width="180" height="148" rx="14" fill="#f0f9ff" stroke="#bae6fd"/>
+  <path d="M150 212l44-48 34 26 42-56" stroke="#0369a1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="270" cy="134" r="8" fill="#15803d"/>
+  <!-- Funnel -->
+  <rect x="328" y="106" width="194" height="30" rx="8" fill="#0369a1"/>
+  <rect x="352" y="148" width="146" height="30" rx="8" fill="#0284c7"/>
+  <rect x="376" y="190" width="98" height="30" rx="8" fill="#0f766e"/>
+  <rect x="400" y="232" width="50" height="22" rx="8" fill="#15803d"/>
+</svg>

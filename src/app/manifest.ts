@@ -2,13 +2,14 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Amir App",
-    short_name: "AmirApp",
-    description: "Amir App Progressive Web App",
+    name: "KelasMaju Akademi",
+    short_name: "KelasMaju",
+    description:
+      "Platform e-learning mandiri dengan materi terstruktur, kuis interaktif, pelacakan progres, dan sertifikat kelulusan.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#000000",
+    background_color: "#f8fafc",
+    theme_color: "#0369a1",
     icons: [
       {
         src: "/icon-192x192.png",

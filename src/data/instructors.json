@@ -1,0 +1,46 @@
+[
+  {
+    "id": "inst-dimas",
+    "name": "Dimas Prasetyo",
+    "role": "Principal Frontend Engineer",
+    "company": "Nusantara Tech Labs",
+    "avatar": "/images/mentor-dimas.svg",
+    "bio": "Berpengalaman lebih dari 9 tahun membangun platform web berskala tinggi dengan React, Next.js, dan arsitektur desain sistem modern.",
+    "expertise": ["Next.js", "TypeScript", "Design System"],
+    "studentsCount": 4280,
+    "rating": 4.9
+  },
+  {
+    "id": "inst-nadia",
+    "name": "Nadia Larasati",
+    "role": "Lead Product Designer",
+    "company": "Karya Digital Studio",
+    "avatar": "/images/mentor-nadia.svg",
+    "bio": "Memimpin riset pengalaman pengguna dan sistem antarmuka untuk aplikasi finansial serta edukasi di Asia Tenggara.",
+    "expertise": ["UI/UX Research", "Figma", "Aksesibilitas"],
+    "studentsCount": 3150,
+    "rating": 4.9
+  },
+  {
+    "id": "inst-rizky",
+    "name": "Rizky Mahendra",
+    "role": "Staff Data Analyst",
+    "company": "Sentra Logistik Indonesia",
+    "avatar": "/images/mentor-rizky.svg",
+    "bio": "Fokus menerjemahkan data operasional kompleks menjadi rekomendasi bisnis yang terukur dengan SQL, BI dashboard, dan spreadsheet.",
+    "expertise": ["SQL", "Dashboard BI", "Excel Analitik"],
+    "studentsCount": 5120,
+    "rating": 4.8
+  },
+  {
+    "id": "inst-sari",
+    "name": "Sari Wulandari",
+    "role": "Head of Growth & Product",
+    "company": "Tumbuh Bersama",
+    "avatar": "/images/mentor-sari.svg",
+    "bio": "Membantu startup tahap awal menyusun strategi akuisisi organik, retensi produk, dan metrik pertumbuhan berkelanjutan.",
+    "expertise": ["Digital Marketing", "Product Roadmap", "Analytics"],
+    "studentsCount": 2890,
+    "rating": 4.8
+  }
+]

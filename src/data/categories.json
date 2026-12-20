@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "pemrograman-web",
+    "name": "Pemrograman Web",
+    "description": "Bangun aplikasi web modern dengan React, Next.js, dan TypeScript.",
+    "icon": "code",
+    "courseCount": 1
+  },
+  {
+    "slug": "data-analitik",
+    "name": "Data & Analitik",
+    "description": "Olah data bisnis menggunakan SQL, Python, dan visualisasi interaktif.",
+    "icon": "chart",
+    "courseCount": 1
+  },
+  {
+    "slug": "desain-ui-ux",
+    "name": "Desain UI/UX",
+    "description": "Rancang pengalaman digital yang rapi, aksesibel, dan mudah dipakai.",
+    "icon": "palette",
+    "courseCount": 1
+  },
+  {
+    "slug": "pemasaran-digital",
+    "name": "Pemasaran Digital",
+    "description": "Optimalkan kampanye organik, konten, dan analitik konversi.",
+    "icon": "megaphone",
+    "courseCount": 1
+  },
+  {
+    "slug": "manajemen-produk",
+    "name": "Manajemen Produk",
+    "description": "Kelola riset pengguna, prioritas roadmap, dan eksekusi sprint.",
+    "icon": "layers",
+    "courseCount": 1
+  },
+  {
+    "slug": "produktivitas-karier",
+    "name": "Produktivitas & Karier",
+    "description": "Kuasai spreadsheet, otomatisasi laporan, dan komunikasi kerja.",
+    "icon": "briefcase",
+    "courseCount": 1
+  }
+]
