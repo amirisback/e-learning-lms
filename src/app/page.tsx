@@ -123,7 +123,7 @@ export default async function HomePage() {
           <div className="lg:col-span-6">
             <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-2 shadow-lg">
               <Image
-                src="/images/hero-study.svg"
+                src="/images/hero-study.webp"
                 alt="Pratinjau ruang belajar mandiri KelasMaju Akademi"
                 width={640}
                 height={440}
